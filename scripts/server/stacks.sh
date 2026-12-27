@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Manage the stacks on the server.
+# Usage: stacks.sh up|down|status [STACK...]
+# Without stack names, act on ENABLED_STACKS from .env.
+set -euo pipefail
+
+# shellcheck source=scripts/lib/common.sh
+source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
+
+action=${1:-}
+[[ $# -eq 0 ]] || shift
+case $action in
+  up) args=(up -d --remove-orphans --wait --wait-timeout 180) ;;
+  down) args=(down) ;;
+  status) args=(ps --all) ;;
+  *) die "usage: stacks.sh up|down|status [STACK...]" ;;
+esac
+
+load_env "$ROOT_DIR/.env"
+require_var ENABLED_STACKS
+if [[ $# -gt 0 ]]; then
+  stacks=("$@")
+else
+  read -ra stacks <<<"$ENABLED_STACKS"
+fi
+
+# A broken stack must not stop the others from running.
+failed=""
+for stack in "${stacks[@]}"; do
+  file=$ROOT_DIR/stacks/$stack/compose.yaml
+  log "$stack: $action"
+  if [[ ! -f $file ]]; then
+    log "$stack: $file not found"
+    failed+=" $stack"
+  elif ! sudo docker compose --env-file "$ROOT_DIR/.env" -f "$file" "${args[@]}"; then
+    failed+=" $stack"
+  fi
+done
+[[ -z $failed ]] || die "failed stacks:$failed"

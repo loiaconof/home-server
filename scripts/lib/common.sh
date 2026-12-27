@@ -56,3 +56,32 @@ connect_server() {
   log "Connecting to $SERVER_USER@$SERVER_HOST:$port"
   ssh "${ssh_args[@]}" -- "$SERVER_USER@$SERVER_HOST" "$@"
 }
+
+# Join local script files, send them to the server and run them as one script.
+# Usage: run_on_server FILE... [-- ARG...]
+# The code travels as an argument, not through stdin, so sudo can still ask for
+# a password.
+run_on_server() {
+  local files=() script command
+  while [[ $# -gt 0 && $1 != -- ]]; do
+    files+=("$ROOT_DIR/$1")
+    shift
+  done
+  [[ $# -eq 0 ]] || shift
+
+  script=$(cat "${files[@]}")
+  command="bash -c $(printf '%q' "$script") bash"
+  [[ $# -eq 0 ]] || command+=$(printf ' %q' "$@")
+  connect_server "$command"
+}
+
+# Stop if .env lacks a variable of .env.example or still has example secrets.
+check_env() {
+  local key missing=""
+  [[ -f $ROOT_DIR/.env ]] || die "$ROOT_DIR/.env not found. Create it with: cp .env.example .env && chmod 600 .env"
+  while IFS= read -r key; do
+    grep -q "^$key=" "$ROOT_DIR/.env" || missing+=" $key"
+  done < <(sed -nE 's/^([A-Za-z_][A-Za-z0-9_]*)=.*/\1/p' "$ROOT_DIR/.env.example")
+  [[ -z $missing ]] || die "missing from .env, see .env.example:$missing"
+  ! grep -qE '^[A-Za-z_]+=.*change-me' "$ROOT_DIR/.env" || die ".env still contains the example value change-me"
+}

@@ -3,17 +3,17 @@
 A self-hosted home server managed with Docker Compose and Bash over SSH.
 Built for Raspberry Pi 4/5 first, and meant to work on Debian-based Linux in general.
 
-> **Status:** early development. The repository layout is in place; the server can be prepared over SSH, but deploying the stacks is not automated yet.
+> **Status:** early development. The repository layout is in place; the server can be prepared and the stacks deployed over SSH. Backups and rollback are not available yet.
 
 ## Features
 
 - [x] Connect to the server over SSH
-- [ ] Bootstrap a fresh server over SSH (Docker installation done)
+- [x] Bootstrap a fresh server over SSH
 - [x] Pi-hole + Unbound stack for ad blocking and recursive DNS resolution
-- [ ] Deploy the enabled stacks over SSH
+- [x] Deploy the enabled stacks over SSH
 - [ ] Use Pi-hole for the whole network: check whether the router can change the DNS server it hands out over DHCP, otherwise move DHCP to Pi-hole
 - [ ] Portainer for container status and logs
-- [ ] Update to a tagged release over SSH, with health checks and rollback
+- [ ] Back up before an update and roll back if it fails
 - [ ] Optional update timer, disabled by default
 
 ## Layout
@@ -43,7 +43,9 @@ Then edit `.env` with your own values. Git ignores it: never commit passwords, a
 ```bash
 scripts/local/connect.sh          # open a shell on the server
 scripts/local/connect.sh uptime   # run a single command
-scripts/local/bootstrap.sh        # install Docker on the server if it is missing
+scripts/local/bootstrap.sh        # install Docker and clone the repository on the server
+scripts/local/deploy.sh           # copy .env and start the latest stacks release
+scripts/local/deploy.sh my-branch # deploy a pushed branch, tag or commit instead
 ```
 
 If you have not set up an SSH key yet, copy yours to the server first:
@@ -53,6 +55,15 @@ ssh-copy-id -p <port> <user>@<host>
 ```
 
 ## Stacks
+
+`ENABLED_STACKS` in `.env` lists the stacks to deploy. Your local `.env` always replaces the one on the server.
+
+To check or stop them, run on the server:
+
+```bash
+/opt/home-server/scripts/server/stacks.sh status
+/opt/home-server/scripts/server/stacks.sh down dns
+```
 
 | Stack | Services | Web interface |
 |---|---|---|
