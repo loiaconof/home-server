@@ -3,12 +3,12 @@
 A self-hosted home server managed with Docker Compose and Bash over SSH.
 Built for Raspberry Pi 4/5 first, and meant to work on Debian-based Linux in general.
 
-> **Status:** early development. The repository layout is in place; only the SSH connection script is available so far.
+> **Status:** early development. The repository layout is in place; only the SSH connection and the Docker installation are available so far.
 
 ## Features
 
 - [x] Connect to the server over SSH
-- [ ] Bootstrap a fresh server over SSH
+- [ ] Bootstrap a fresh server over SSH (Docker installation done)
 - [ ] Pi-hole + Unbound for network-wide ad blocking and local DNS resolution
 - [ ] Portainer for container status and logs
 - [ ] Update to a tagged release over SSH, with health checks and rollback
@@ -41,6 +41,7 @@ Then edit `.env` with your own values. Git ignores it: never commit passwords, a
 ```bash
 scripts/local/connect.sh          # open a shell on the server
 scripts/local/connect.sh uptime   # run a single command
+scripts/local/bootstrap.sh        # install Docker on the server if it is missing
 ```
 
 If you have not set up an SSH key yet, copy yours to the server first:

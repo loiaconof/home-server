@@ -1,6 +1,8 @@
 # shellcheck shell=bash
 # Shared helpers, meant to be sourced. Compatible with Bash 3.2 (macOS).
 
+ROOT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
+
 log() { printf '==> %s\n' "$*" >&2; }
 die() {
   printf 'error: %s\n' "$*" >&2
@@ -32,4 +34,24 @@ require_var() {
   for name in "$@"; do
     [[ -n ${!name:-} ]] || die "$name is not set in .env"
   done
+}
+
+# Open a shell on the server or, with arguments, run them as a remote command.
+# Connection settings come from .env.
+connect_server() {
+  load_env "$ROOT_DIR/.env"
+  require_var SERVER_HOST SERVER_USER
+  local port=${SERVER_SSH_PORT:-22}
+
+  [[ $SERVER_HOST != 192.0.2.10 ]] || die "SERVER_HOST in .env is still the example value"
+  [[ $port =~ ^[0-9]+$ ]] || die "SERVER_SSH_PORT must be a number, got: $port"
+
+  local ssh_args=(-p "$port" -o ConnectTimeout=10)
+  # Interactive commands such as htop or sudo need a terminal.
+  if [[ $# -gt 0 && -t 0 && -t 1 ]]; then
+    ssh_args+=(-t)
+  fi
+
+  log "Connecting to $SERVER_USER@$SERVER_HOST:$port"
+  ssh "${ssh_args[@]}" -- "$SERVER_USER@$SERVER_HOST" "$@"
 }
