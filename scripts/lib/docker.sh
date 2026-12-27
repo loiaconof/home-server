@@ -1,8 +1,14 @@
 # shellcheck shell=bash
 # Docker helpers, meant to be sourced after common.sh.
 
+# Install Docker, or do nothing if it is already there.
 # Follows https://docs.docker.com/engine/install/debian/ (same steps on Ubuntu).
 install_docker() {
+  if command -v docker >/dev/null; then
+    log "Docker is already installed"
+    return
+  fi
+
   local ID="" VERSION_CODENAME="" url
   # shellcheck source=/dev/null
   source /etc/os-release
