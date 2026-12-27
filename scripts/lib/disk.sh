@@ -12,13 +12,13 @@ setup_media_disk() {
 
   if findmnt --mountpoint "$target" >/dev/null; then
     log "Media disk is already mounted at $target"
-    create_library "$target"
+    create_media_folders "$target"
     return
   fi
   if awk -v t="$target" '$1 !~ /^#/ && $2 == t {found = 1} END {exit !found}' "$FSTAB"; then
     if sudo mount "$target"; then
       log "Media disk mounted at $target"
-      create_library "$target"
+      create_media_folders "$target"
     else
       log "The media disk configured in $FSTAB is not available, skipping it"
     fi
@@ -85,7 +85,10 @@ mount_media_disk() {
     ext4) pass=2 ;;
     vfat | exfat | ntfs) options+=,uid=$(id -u),gid=$(id -g),umask=022 ;;
   esac
-  [[ $fstype != vfat ]] || log "Note: $part is FAT32, so it cannot hold files larger than 4 GB"
+  if [[ $fstype == vfat ]]; then
+    options+=,utf8 # otherwise accented file names are unreadable
+    log "Note: $part is FAT32, so it cannot hold files larger than 4 GB"
+  fi
   [[ $fstype != ntfs ]] || fstype=ntfs3
 
   mountpoint=$(findmnt -nro TARGET --source "$part" || true)
@@ -103,12 +106,14 @@ mount_media_disk() {
     die "could not mount $part, $FSTAB was restored"
   fi
   log "$part mounted at $target"
-  create_library "$target"
+  create_media_folders "$target"
 }
 
-create_library() {
+# Docker cannot create these itself on FAT32, exFAT and NTFS, which have no file
+# owners.
+create_media_folders() {
   local dir
-  for dir in library library/movies library/shows; do
+  for dir in library library/movies library/shows jellyfin-cache; do
     [[ -d $1/$dir ]] || sudo install -d -o "$(id -u)" -g "$(id -g)" "$1/$dir"
   done
 }

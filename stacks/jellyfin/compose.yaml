@@ -13,14 +13,18 @@ services:
       TZ: ${TZ:?set TZ in .env}
     volumes:
       - ${DATA_DIR:?set DATA_DIR in .env}/jellyfin:/config
-      # On the disk, because converting videos writes a lot and wears SD cards.
-      - ${MEDIA_DISK:-/mnt/media}/jellyfin-cache:/cache
-      # Refuse to start if the disk is not mounted, instead of creating an
-      # empty library on the system disk.
+      # Both folders are created by bootstrap.sh. If the disk is not mounted,
+      # refuse to start instead of filling the system disk.
       - type: bind
         source: ${MEDIA_DISK:-/mnt/media}/library
         target: /media
         read_only: true
+        bind:
+          create_host_path: false
+      # Converting videos writes a lot, which would wear the SD card.
+      - type: bind
+        source: ${MEDIA_DISK:-/mnt/media}/jellyfin-cache
+        target: /cache
         bind:
           create_host_path: false
     # Low priority, so converting a video does not slow down DNS (default 1024).

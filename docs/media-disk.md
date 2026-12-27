@@ -5,7 +5,7 @@ The `jellyfin` stack reads its library from an external disk, mounted at `/mnt/m
 ## Mount it
 
 1. Connect the disk to a USB port of the server.
-2. Run `scripts/local/bootstrap.sh`. It mounts the disk, now and at every boot, and creates the `library/movies` and `library/shows` folders. If there are several disks, it asks which one to use.
+2. Run `scripts/local/bootstrap.sh`. It mounts the disk, now and at every boot, and creates the folders that Jellyfin needs, such as `library/movies` and `library/shows`. If there are several disks, it asks which one to use.
 3. Add `jellyfin` to `ENABLED_STACKS` in `.env` and run `scripts/local/deploy.sh`.
 
 In Jellyfin, the folders appear as `/media/movies` and `/media/shows`.
