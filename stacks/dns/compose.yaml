@@ -11,13 +11,13 @@ services:
     ports:
       - "53:53/tcp"
       - "53:53/udp"
-      - "8080:80/tcp"
-      - "8443:443/tcp"
     environment:
       TZ: ${TZ:?set TZ in .env}
       # Settings defined here are read-only in the web interface.
       FTLCONF_webserver_api_password: ${PIHOLE_PASSWORD:?set PIHOLE_PASSWORD in .env}
       FTLCONF_dns_upstreams: 172.30.53.3
+      # The web interface is served by the proxy stack under this path.
+      FTLCONF_webserver_paths_prefix: /pihole
       # Required on a bridge network, where clients are not on a local subnet.
       FTLCONF_dns_listeningMode: ALL
       # Days of query history to keep.
@@ -29,6 +29,7 @@ services:
     networks:
       default:
         ipv4_address: 172.30.53.2
+      proxy: {}
     restart: unless-stopped
 
   unbound:
@@ -51,3 +52,5 @@ networks:
       config:
         # Fixed addresses, so Pi-hole finds Unbound whatever the start order.
         - subnet: 172.30.53.0/29
+  proxy:
+    external: true

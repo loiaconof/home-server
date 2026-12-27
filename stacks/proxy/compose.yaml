@@ -1,0 +1,32 @@
+# Caddy is the single entry point for the web interfaces. It reaches the other
+# stacks through the shared "proxy" network, created by stacks.sh.
+name: proxy
+
+services:
+  caddy:
+    container_name: caddy
+    image: caddy:2.11.9-alpine
+    # --watch applies Caddyfile changes without restarting the container.
+    command: ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--watch"]
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SERVER_HOST: ${SERVER_HOST:?set SERVER_HOST in .env}
+    volumes:
+      - ./caddy:/etc/caddy:ro
+      # Holds the private certificate authority: keep it across updates.
+      - ${DATA_DIR:?set DATA_DIR in .env}/proxy:/data
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:2019/config/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+networks:
+  proxy:
+    external: true

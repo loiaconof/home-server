@@ -7,10 +7,15 @@ services:
     container_name: portainer
     # The alpine variant includes wget, needed by the health check.
     image: portainer/portainer-ce:2.45.6-alpine
-    # Creates the admin user on the first start. Ignored afterwards.
-    command: ["--admin-password-file", "/run/secrets/admin_password"]
-    ports:
-      - "9443:9443"
+    command:
+      # Creates the admin user on the first start. Ignored afterwards.
+      - --admin-password-file=/run/secrets/admin_password
+      # The web interface is served by the proxy stack under this path.
+      - --base-url=/portainer
+      - --http-enabled
+      - --trusted-origins=https://${SERVER_HOST:?set SERVER_HOST in .env}
+    networks:
+      - proxy
     secrets:
       - admin_password
     volumes:
@@ -24,6 +29,10 @@ services:
       retries: 3
       start_period: 30s
     restart: unless-stopped
+
+networks:
+  proxy:
+    external: true
 
 secrets:
   admin_password:

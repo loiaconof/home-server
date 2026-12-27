@@ -1,0 +1,34 @@
+{
+	# Lets clients that do not send a server name connect too.
+	default_sni {$SERVER_HOST}
+	skip_install_trust
+}
+
+# HTTP requests are redirected to HTTPS automatically.
+{$SERVER_HOST} {
+	# Certificate signed by Caddy's own authority. Devices can install it from
+	# /ca.crt to avoid the browser warning.
+	tls internal
+
+	handle /ca.crt {
+		root * /data/caddy/pki/authorities/local
+		rewrite * /root.crt
+		file_server
+	}
+
+	redir /pihole /pihole/admin/
+	redir /pihole/ /pihole/admin/
+	handle_path /pihole/* {
+		reverse_proxy pihole:80
+	}
+
+	redir /portainer /portainer/
+	handle_path /portainer/* {
+		reverse_proxy portainer:9000
+	}
+
+	handle {
+		root * /etc/caddy/www
+		file_server
+	}
+}
