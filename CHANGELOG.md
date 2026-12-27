@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/loiaconof/home-server/compare/v0.1.0...v0.2.0) (2026-12-27)
+
+
+### Features
+
+* add server bootstrap with Docker installation ([#5](https://github.com/loiaconof/home-server/issues/5)) ([9895cdf](https://github.com/loiaconof/home-server/commit/9895cdff97b67c03155954adad986053f22bede6))
+
 ## 0.1.0 (2026-12-27)
 
 
