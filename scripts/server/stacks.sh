@@ -24,6 +24,12 @@ else
   read -ra stacks <<<"$ENABLED_STACKS"
 fi
 
+# Shared by the reverse proxy and the stacks it serves.
+if [[ $action == up ]] && ! sudo docker network inspect proxy >/dev/null 2>&1; then
+  log "Creating the proxy network"
+  sudo docker network create proxy >/dev/null
+fi
+
 # A broken stack must not stop the others from running.
 failed=""
 for stack in "${stacks[@]}"; do

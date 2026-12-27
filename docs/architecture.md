@@ -30,6 +30,12 @@ To add one:
 4. Add its variables to `.env.example` with placeholder values.
 5. Add its name to `ENABLED_STACKS`.
 
+If it has a web interface, do not publish its port. Serve it through the `proxy` stack instead:
+
+1. Attach the service to the external `proxy` network, which `stacks.sh` creates.
+2. Add its path to `stacks/proxy/caddy/Caddyfile` and a link to `stacks/proxy/caddy/www/index.html`.
+3. If needed, tell the service which path it is served under.
+
 ## Scripts
 
 - `scripts/local/` runs on your computer. It only connects over SSH and calls the server scripts.
