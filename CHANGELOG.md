@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/loiaconof/home-server/compare/v0.3.0...v0.4.0) (2026-12-27)
+
+
+### Features
+
+* set up SSH key access during bootstrap ([#9](https://github.com/loiaconof/home-server/issues/9)) ([344de9b](https://github.com/loiaconof/home-server/commit/344de9b4f459f36e58ffe2065163c9a17e95a0d4))
+
 ## [0.3.0](https://github.com/loiaconof/home-server/compare/v0.2.0...v0.3.0) (2026-12-27)
 
 
