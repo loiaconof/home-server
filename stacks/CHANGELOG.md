@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/loiaconof/home-server/compare/stacks-v0.3.0...stacks-v0.4.0) (2026-12-27)
+
+
+### Features
+
+* add Jellyfin stack with a USB media disk ([#17](https://github.com/loiaconof/home-server/issues/17)) ([b39ebb2](https://github.com/loiaconof/home-server/commit/b39ebb2da2e3efea17e54c75a71a9355d4d61c41))
+
 ## [0.3.0](https://github.com/loiaconof/home-server/compare/stacks-v0.2.0...stacks-v0.3.0) (2026-12-27)
 
 
