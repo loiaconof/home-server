@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/loiaconof/home-server/compare/v0.6.0...v0.7.0) (2026-12-27)
+
+
+### Features
+
+* configure VNC during bootstrap ([#15](https://github.com/loiaconof/home-server/issues/15)) ([fae8ccb](https://github.com/loiaconof/home-server/commit/fae8ccb2d1bef57e50ce2e86097e361cc4553a29))
+
 ## [0.6.0](https://github.com/loiaconof/home-server/compare/v0.5.0...v0.6.0) (2026-12-27)
 
 
