@@ -37,9 +37,11 @@ require_var() {
   done
 }
 
-# Open a shell on the server or, with arguments, run them as a remote command.
-# Connection settings come from .env.
-connect_server() {
+# Key used only for the server. scripts/local/bootstrap.sh creates it.
+SSH_KEY=$HOME/.ssh/home_server
+
+# Read the connection settings from .env into SERVER and SSH_ARGS.
+load_connection() {
   load_env "$ROOT_DIR/.env"
   require_var SERVER_HOST SERVER_USER
   local port=${SERVER_SSH_PORT:-22}
@@ -47,14 +49,25 @@ connect_server() {
   [[ $SERVER_HOST != 192.0.2.10 ]] || die "SERVER_HOST in .env is still the example value"
   [[ $port =~ ^[0-9]+$ ]] || die "SERVER_SSH_PORT must be a number, got: $port"
 
-  local ssh_args=(-p "$port" -o ConnectTimeout=10)
+  SERVER=$SERVER_USER@$SERVER_HOST
+  SSH_ARGS=(-p "$port" -o ConnectTimeout=10)
+  if [[ -f $SSH_KEY ]]; then
+    # UseKeychain stores the passphrase on macOS; other systems ignore it.
+    SSH_ARGS+=(-i "$SSH_KEY" -o IdentitiesOnly=yes -o AddKeysToAgent=yes
+      -o IgnoreUnknown=UseKeychain -o UseKeychain=yes)
+  fi
+}
+
+# Open a shell on the server or, with arguments, run them as a remote command.
+connect_server() {
+  load_connection
   # Interactive commands such as htop or sudo need a terminal.
   if [[ $# -gt 0 && -t 0 && -t 1 ]]; then
-    ssh_args+=(-t)
+    SSH_ARGS+=(-t)
   fi
 
-  log "Connecting to $SERVER_USER@$SERVER_HOST:$port"
-  ssh "${ssh_args[@]}" -- "$SERVER_USER@$SERVER_HOST" "$@"
+  log "Connecting to $SERVER"
+  ssh "${SSH_ARGS[@]}" -- "$SERVER" "$@"
 }
 
 # Join local script files, send them to the server and run them as one script.

@@ -43,16 +43,12 @@ Then edit `.env` with your own values. Git ignores it: never commit passwords, a
 ```bash
 scripts/local/connect.sh          # open a shell on the server
 scripts/local/connect.sh uptime   # run a single command
-scripts/local/bootstrap.sh        # install Docker and clone the repository on the server
+scripts/local/bootstrap.sh        # set up SSH access, Docker and the repository on the server
 scripts/local/deploy.sh           # copy .env and start the latest stacks release
 scripts/local/deploy.sh my-branch # deploy a pushed branch, tag or commit instead
 ```
 
-If you have not set up an SSH key yet, copy yours to the server first:
-
-```bash
-ssh-copy-id -p <port> <user>@<host>
-```
+If you cannot log in with a key yet, `bootstrap.sh` offers to create a dedicated one, `~/.ssh/home_server`, and registers it on the server. You type the server password once, then the scripts use the key.
 
 ## Stacks
 
