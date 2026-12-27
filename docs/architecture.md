@@ -38,11 +38,20 @@ To add one:
 
 ## Releases
 
-1. Changes land on `main` with Conventional Commits.
-2. release-please opens a release pull request.
-3. Merging it creates the tag and the GitHub release.
-4. The server is updated to that tag.
+`stacks/` and `systemd/` are versioned separately, so a version only changes when something in that folder does.
 
-Renovate runs weekly as a GitHub Actions workflow and can also be started manually. It proposes image updates as `fix(deps)` commits, so they result in a new release.
+| Component | Tag | Changelog |
+|---|---|---|
+| `stacks` | `stacks-v<version>` | `stacks/CHANGELOG.md` |
+| `systemd` | `systemd-v<version>` | `systemd/CHANGELOG.md` |
+
+1. Changes land on `main` with Conventional Commits.
+2. release-please assigns each commit to a component by the files it touches. Commits outside both folders, such as `docs/` or `scripts/`, do not trigger a release.
+3. release-please opens one release pull request for all the components that changed.
+4. Merging it creates one tag and one GitHub release per component.
+
+`.release-please-manifest.json` holds the current version of each component. `v0.1.0` predates this scheme and was the only release of the whole repository.
+
+Renovate runs weekly as a GitHub Actions workflow and can also be started manually. It proposes image updates as `fix(deps)` commits, so they result in a new `stacks` release.
 
 It needs a `RENOVATE_TOKEN` repository secret: a fine-grained personal access token limited to this repository, with read and write access to Contents, Pull requests, Issues, Commit statuses and Workflows.
