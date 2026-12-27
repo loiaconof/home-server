@@ -5,10 +5,13 @@ set -euo pipefail
 # shellcheck source=scripts/lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
 
-# Everything is sent as an argument, not through stdin, so sudo can still ask
-# for a password.
-script=$(cat \
-  "$ROOT_DIR/scripts/lib/common.sh" \
-  "$ROOT_DIR/scripts/lib/docker.sh" \
-  "$ROOT_DIR/scripts/server/bootstrap.sh")
-connect_server "bash -c $(printf '%q' "$script")"
+# The server clones over HTTPS, without credentials.
+url=$(git -C "$ROOT_DIR" remote get-url origin)
+url=${url/#git@github.com:/https://github.com/}
+url=$(sed -E 's#^(https://)[^/@]*@#\1#' <<<"$url")
+
+run_on_server \
+  scripts/lib/common.sh \
+  scripts/lib/docker.sh \
+  scripts/lib/repo.sh \
+  scripts/server/bootstrap.sh -- "$url"
