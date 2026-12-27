@@ -1,31 +1,11 @@
 #!/usr/bin/env bash
 # Connect to the server over SSH, using the settings in .env.
+# Any arguments are run as a command on the server instead of opening a shell.
 set -euo pipefail
 
 ROOT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 # shellcheck source=scripts/lib/common.sh
 source "$ROOT_DIR/scripts/lib/common.sh"
-
-usage() {
-  cat <<'USAGE'
-Usage: scripts/local/connect.sh [COMMAND...]
-
-Without arguments, open a shell on the server.
-With arguments, run COMMAND on the server and return its exit code.
-
-Examples:
-  scripts/local/connect.sh
-  scripts/local/connect.sh uptime
-  scripts/local/connect.sh 'df -h | head'
-USAGE
-}
-
-case ${1:-} in
-  -h | --help)
-    usage
-    exit 0
-    ;;
-esac
 
 load_env "$ROOT_DIR/.env"
 require_var SERVER_HOST SERVER_USER
