@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/loiaconof/home-server/compare/v0.5.0...v0.6.0) (2026-12-27)
+
+
+### Features
+
+* serve web interfaces through a Caddy reverse proxy ([#13](https://github.com/loiaconof/home-server/issues/13)) ([6902110](https://github.com/loiaconof/home-server/commit/6902110b89927d9b2bd8c799d1cf0f0cf5ae43ab))
+
 ## [0.5.0](https://github.com/loiaconof/home-server/compare/v0.4.0...v0.5.0) (2026-12-27)
 
 
