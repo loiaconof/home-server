@@ -4,6 +4,9 @@
   "initial-version": "0.1.0",
   "bump-minor-pre-major": true,
   "packages": {
+    ".": {
+      "include-component-in-tag": false
+    },
     "scripts": {
       "component": "scripts"
     },

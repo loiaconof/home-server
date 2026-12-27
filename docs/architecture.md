@@ -38,21 +38,22 @@ To add one:
 
 ## Releases
 
-`scripts/`, `stacks/` and `systemd/` are versioned separately, so a version only changes when something in that folder does.
+The repository has one overall version, which is the one the server installs. `scripts/`, `stacks/` and `systemd/` also have their own version, which only changes when something in that folder does.
 
 | Component | Tag | Changelog |
 |---|---|---|
+| Whole repository | `v<version>` | `CHANGELOG.md` |
 | `scripts` | `scripts-v<version>` | `scripts/CHANGELOG.md` |
 | `stacks` | `stacks-v<version>` | `stacks/CHANGELOG.md` |
 | `systemd` | `systemd-v<version>` | `systemd/CHANGELOG.md` |
 
 1. Changes land on `main` with Conventional Commits.
-2. release-please assigns each commit to a component by the files it touches. Commits outside these folders, such as `docs/` or `.github/`, do not trigger a release.
-3. release-please opens one release pull request for all the components that changed.
-4. Merging it creates one tag and one GitHub release per component.
+2. Every `feat` or `fix` commit bumps the overall version, plus the version of each component whose files it touches. Other types, such as `docs`, `ci` or `chore`, do not trigger a release on their own.
+3. release-please opens one release pull request for everything that changed.
+4. Merging it creates one tag and one GitHub release for each version that changed.
 
-`.release-please-manifest.json` holds the current version of each component. `v0.1.0` predates this scheme and was the only release of the whole repository.
+`.release-please-manifest.json` holds all the current versions.
 
-Renovate runs weekly as a GitHub Actions workflow and can also be started manually. It proposes image updates as `fix(deps)` commits, so they result in a new `stacks` release.
+Renovate runs weekly as a GitHub Actions workflow and can also be started manually. It proposes image updates as `fix(deps)` commits, so they result in a new release of `stacks` and of the whole repository.
 
 It needs a `RENOVATE_TOKEN` repository secret: a fine-grained personal access token limited to this repository, with read and write access to Contents, Pull requests, Issues, Commit statuses and Workflows.
