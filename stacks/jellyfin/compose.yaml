@@ -1,0 +1,31 @@
+# Jellyfin streams films and series from an external disk.
+name: jellyfin
+
+services:
+  jellyfin:
+    container_name: jellyfin
+    image: jellyfin/jellyfin:12.4
+    # Published directly, without the proxy: TV apps do not accept the
+    # certificate signed by Caddy.
+    ports:
+      - "8096:8096"
+    environment:
+      TZ: ${TZ:?set TZ in .env}
+    volumes:
+      - ${DATA_DIR:?set DATA_DIR in .env}/jellyfin:/config
+      # On the disk, because converting videos writes a lot and wears SD cards.
+      - ${MEDIA_DISK:-/mnt/media}/jellyfin-cache:/cache
+      # Refuse to start if the disk is not mounted, instead of creating an
+      # empty library on the system disk.
+      - type: bind
+        source: ${MEDIA_DISK:-/mnt/media}/library
+        target: /media
+        read_only: true
+        bind:
+          create_host_path: false
+    # Low priority, so converting a video does not slow down DNS (default 1024).
+    cpu_shares: 256
+    healthcheck:
+      # The test comes from the image. The first start is slow on small boards.
+      start_period: 150s
+    restart: unless-stopped

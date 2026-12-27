@@ -27,6 +27,9 @@
 		reverse_proxy portainer:9000
 	}
 
+	# Not proxied, see stacks/jellyfin/compose.yaml.
+	redir /jellyfin* http://{$SERVER_HOST}:8096/
+
 	handle {
 		root * /etc/caddy/www
 		file_server
