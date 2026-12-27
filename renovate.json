@@ -16,6 +16,13 @@
       "semanticCommitScope": "deps"
     },
     {
+      "description": "Jellyfin also publishes weekly unstable builds with date-based tags",
+      "matchPackageNames": [
+        "jellyfin/jellyfin"
+      ],
+      "allowedVersions": "<1000"
+    },
+    {
       "description": "CI-only updates must not trigger a release",
       "matchFileNames": [
         ".github/**"

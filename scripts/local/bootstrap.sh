@@ -20,4 +20,5 @@ run_on_server \
   scripts/lib/docker.sh \
   scripts/lib/repo.sh \
   scripts/lib/vnc.sh \
-  scripts/server/bootstrap.sh -- "$url" "${ENABLE_VNC:-false}"
+  scripts/lib/disk.sh \
+  scripts/server/bootstrap.sh -- "$url" "${ENABLE_VNC:-false}" "${MEDIA_DISK:-/mnt/media}"
