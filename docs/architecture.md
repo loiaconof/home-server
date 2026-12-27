@@ -5,14 +5,14 @@ This document describes the target design. Parts of it are not implemented yet.
 ## Principles
 
 - **Git is the source of truth.** Stacks are changed in this repository, not in the Portainer UI.
-- **The server runs releases.** It checks out a release tag, never an arbitrary commit.
+- **The server runs `stacks` releases.** It checks out a `stacks-v<version>` tag, never an arbitrary commit.
 - **Public code, private configuration.** Real values live only in `.env`.
 
 ## Server layout
 
 | Path | Content |
 |---|---|
-| `/opt/home-server` | Clone of this repository, checked out at a release tag |
+| `/opt/home-server` | Clone of this repository, checked out at a `stacks-v<version>` tag |
 | `/opt/home-server/.env` | Configuration copied from your computer, mode `600` |
 | `/srv/home-server` | Persistent container data (`DATA_DIR`), one folder per stack |
 
@@ -38,7 +38,7 @@ To add one:
 
 ## Releases
 
-The repository has one overall version, which is the one the server installs. `scripts/`, `stacks/` and `systemd/` also have their own version, which only changes when something in that folder does.
+The repository has one overall version, kept as a general history. `scripts/`, `stacks/` and `systemd/` also have their own version, which only changes when something in that folder does.
 
 | Component | Tag | Changelog |
 |---|---|---|
@@ -53,6 +53,8 @@ The repository has one overall version, which is the one the server installs. `s
 4. Merging it creates one tag and one GitHub release for each version that changed.
 
 `.release-please-manifest.json` holds all the current versions.
+
+The server only follows `stacks` releases. A tag is a snapshot of the whole repository, so changes to `scripts/` and `systemd/` reach the server with the next `stacks` release.
 
 Renovate runs weekly as a GitHub Actions workflow and can also be started manually. It proposes image updates as `fix(deps)` commits, so they result in a new release of `stacks` and of the whole repository.
 
