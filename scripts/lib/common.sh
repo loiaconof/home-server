@@ -1,7 +1,8 @@
 # shellcheck shell=bash
 # Shared helpers, meant to be sourced. Compatible with Bash 3.2 (macOS).
 
-ROOT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
+# An exported CDPATH would make cd resolve relative paths elsewhere.
+ROOT_DIR=$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 
 log() { printf '==> %s\n' "$*" >&2; }
 die() {
