@@ -38,15 +38,16 @@ To add one:
 
 ## Releases
 
-`stacks/` and `systemd/` are versioned separately, so a version only changes when something in that folder does.
+`scripts/`, `stacks/` and `systemd/` are versioned separately, so a version only changes when something in that folder does.
 
 | Component | Tag | Changelog |
 |---|---|---|
+| `scripts` | `scripts-v<version>` | `scripts/CHANGELOG.md` |
 | `stacks` | `stacks-v<version>` | `stacks/CHANGELOG.md` |
 | `systemd` | `systemd-v<version>` | `systemd/CHANGELOG.md` |
 
 1. Changes land on `main` with Conventional Commits.
-2. release-please assigns each commit to a component by the files it touches. Commits outside both folders, such as `docs/` or `scripts/`, do not trigger a release.
+2. release-please assigns each commit to a component by the files it touches. Commits outside these folders, such as `docs/` or `.github/`, do not trigger a release.
 3. release-please opens one release pull request for all the components that changed.
 4. Merging it creates one tag and one GitHub release per component.
 
