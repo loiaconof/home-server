@@ -12,7 +12,7 @@ Built for Raspberry Pi 4/5 first, and meant to work on Debian-based Linux in gen
 - [x] Pi-hole + Unbound stack for ad blocking and recursive DNS resolution
 - [x] Deploy the enabled stacks over SSH
 - [ ] Use Pi-hole for the whole network: check whether the router can change the DNS server it hands out over DHCP, otherwise move DHCP to Pi-hole
-- [ ] Portainer for container status and logs
+- [x] Portainer for container status and logs
 - [ ] Back up before an update and roll back if it fails
 - [ ] Optional update timer, disabled by default
 
@@ -66,6 +66,7 @@ To check or stop them, run on the server:
 | Stack | Services | Web interface |
 |---|---|---|
 | `dns` | [Pi-hole](https://pi-hole.net), [Unbound](https://nlnetlabs.nl/projects/unbound/about/) | `http://<host>:8080/admin` |
+| `portainer` | [Portainer](https://www.portainer.io) | `https://<host>:9443`, user `admin` |
 
 ## Development
 
