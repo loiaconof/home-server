@@ -51,6 +51,8 @@ scripts/local/deploy.sh my-branch # deploy a pushed branch, tag or commit instea
 
 If you cannot log in with a key yet, `bootstrap.sh` offers to create a dedicated one, `~/.ssh/home_server`, and registers it on the server. You type the server password once, then the scripts use the key.
 
+To reach the desktop of Raspberry Pi OS, set `ENABLE_VNC=true` in `.env` and run `bootstrap.sh`. Then connect a VNC client, such as TigerVNC, to `SERVER_HOST` with the server user and password. Remove the line and run it again to turn VNC off.
+
 ## Stacks
 
 `ENABLED_STACKS` in `.env` lists the stacks to deploy. Your local `.env` always replaces the one on the server.

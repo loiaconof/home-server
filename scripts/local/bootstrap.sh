@@ -19,4 +19,5 @@ run_on_server \
   scripts/lib/common.sh \
   scripts/lib/docker.sh \
   scripts/lib/repo.sh \
-  scripts/server/bootstrap.sh -- "$url"
+  scripts/lib/vnc.sh \
+  scripts/server/bootstrap.sh -- "$url" "${ENABLE_VNC:-false}"
