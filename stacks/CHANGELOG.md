@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/loiaconof/home-server/compare/stacks-v0.2.0...stacks-v0.3.0) (2026-12-27)
+
+
+### Features
+
+* serve web interfaces through a Caddy reverse proxy ([#13](https://github.com/loiaconof/home-server/issues/13)) ([6902110](https://github.com/loiaconof/home-server/commit/6902110b89927d9b2bd8c799d1cf0f0cf5ae43ab))
+
 ## [0.2.0](https://github.com/loiaconof/home-server/compare/stacks-v0.1.0...stacks-v0.2.0) (2026-12-27)
 
 
