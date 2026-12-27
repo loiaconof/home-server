@@ -1,0 +1,30 @@
+# Portainer shows the status and logs of every container on the server.
+# Stacks are changed in this repository, not in its web interface.
+name: portainer
+
+services:
+  portainer:
+    container_name: portainer
+    # The alpine variant includes wget, needed by the health check.
+    image: portainer/portainer-ce:2.45.6-alpine
+    # Creates the admin user on the first start. Ignored afterwards.
+    command: ["--admin-password-file", "/run/secrets/admin_password"]
+    ports:
+      - "9443:9443"
+    secrets:
+      - admin_password
+    volumes:
+      # Gives full control over Docker, and so over the server.
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${DATA_DIR:?set DATA_DIR in .env}/portainer:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "--no-check-certificate", "https://127.0.0.1:9443/api/system/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+
+secrets:
+  admin_password:
+    environment: PORTAINER_PASSWORD
