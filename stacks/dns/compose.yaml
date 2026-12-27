@@ -1,0 +1,53 @@
+# Pi-hole filters DNS queries and forwards the rest to Unbound, which resolves
+# them directly instead of relying on a public DNS provider.
+name: dns
+
+services:
+  pihole:
+    container_name: pihole
+    image: pihole/pihole:2026.12.0
+    depends_on:
+      - unbound
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "8080:80/tcp"
+      - "8443:443/tcp"
+    environment:
+      TZ: ${TZ:?set TZ in .env}
+      # Settings defined here are read-only in the web interface.
+      FTLCONF_webserver_api_password: ${PIHOLE_PASSWORD:?set PIHOLE_PASSWORD in .env}
+      FTLCONF_dns_upstreams: 172.30.53.3
+      # Required on a bridge network, where clients are not on a local subnet.
+      FTLCONF_dns_listeningMode: ALL
+      # Days of query history to keep.
+      FTLCONF_database_maxDBdays: "7"
+      # The host keeps its own clock in sync.
+      FTLCONF_ntp_sync_active: "false"
+    volumes:
+      - ${DATA_DIR:?set DATA_DIR in .env}/dns/pihole:/etc/pihole
+    networks:
+      default:
+        ipv4_address: 172.30.53.2
+    restart: unless-stopped
+
+  unbound:
+    container_name: unbound
+    image: klutchell/unbound:1.26.3
+    healthcheck:
+      test: ["CMD", "drill-hc", "@127.0.0.1", "dnssec.works"]
+      interval: 30s
+      timeout: 30s
+      retries: 3
+      start_period: 30s
+    networks:
+      default:
+        ipv4_address: 172.30.53.3
+    restart: unless-stopped
+
+networks:
+  default:
+    ipam:
+      config:
+        # Fixed addresses, so Pi-hole finds Unbound whatever the start order.
+        - subnet: 172.30.53.0/29

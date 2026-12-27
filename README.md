@@ -3,13 +3,15 @@
 A self-hosted home server managed with Docker Compose and Bash over SSH.
 Built for Raspberry Pi 4/5 first, and meant to work on Debian-based Linux in general.
 
-> **Status:** early development. The repository layout is in place; only the SSH connection and the Docker installation are available so far.
+> **Status:** early development. The repository layout is in place; the server can be prepared over SSH, but deploying the stacks is not automated yet.
 
 ## Features
 
 - [x] Connect to the server over SSH
 - [ ] Bootstrap a fresh server over SSH (Docker installation done)
-- [ ] Pi-hole + Unbound for network-wide ad blocking and local DNS resolution
+- [x] Pi-hole + Unbound stack for ad blocking and recursive DNS resolution
+- [ ] Deploy the enabled stacks over SSH
+- [ ] Use Pi-hole for the whole network: check whether the router can change the DNS server it hands out over DHCP, otherwise move DHCP to Pi-hole
 - [ ] Portainer for container status and logs
 - [ ] Update to a tagged release over SSH, with health checks and rollback
 - [ ] Optional update timer, disabled by default
@@ -49,6 +51,12 @@ If you have not set up an SSH key yet, copy yours to the server first:
 ```bash
 ssh-copy-id -p <port> <user>@<host>
 ```
+
+## Stacks
+
+| Stack | Services | Web interface |
+|---|---|---|
+| `dns` | [Pi-hole](https://pi-hole.net), [Unbound](https://nlnetlabs.nl/projects/unbound/about/) | `http://<host>:8080/admin` |
 
 ## Development
 
