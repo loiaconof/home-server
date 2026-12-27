@@ -19,4 +19,5 @@ connect_server "[ -d $APP_DIR/.git ] || { echo 'error: run scripts/local/bootstr
 run_on_server \
   scripts/lib/common.sh \
   scripts/lib/repo.sh \
+  scripts/lib/dns.sh \
   scripts/server/deploy.sh -- "$@"
