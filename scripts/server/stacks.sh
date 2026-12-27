@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Manage the stacks on the server.
 # Usage: stacks.sh up|down|status [STACK...]
-# Without stack names, act on ENABLED_STACKS from .env.
+# Without stack names, act on ENABLED_STACKS from .env. In that case "up" also
+# stops the stacks that are no longer enabled. Their data is kept.
 set -euo pipefail
 
 # shellcheck source=scripts/lib/common.sh
@@ -18,10 +19,17 @@ esac
 
 load_env "$ROOT_DIR/.env"
 require_var ENABLED_STACKS
+disabled=()
 if [[ $# -gt 0 ]]; then
   stacks=("$@")
 else
   read -ra stacks <<<"$ENABLED_STACKS"
+  if [[ $action == up ]]; then
+    for file in "$ROOT_DIR"/stacks/*/compose.yaml; do
+      stack=$(basename "$(dirname "$file")")
+      [[ " ${stacks[*]} " == *" $stack "* ]] || disabled+=("$stack")
+    done
+  fi
 fi
 
 # Shared by the reverse proxy and the stacks it serves.
@@ -41,5 +49,11 @@ for stack in "${stacks[@]}"; do
   elif ! sudo docker compose --env-file "$ROOT_DIR/.env" -f "$file" "${args[@]}"; then
     failed+=" $stack"
   fi
+done
+# The project name of a stack is the name of its folder.
+for stack in ${disabled[@]+"${disabled[@]}"}; do
+  [[ -n $(sudo docker ps --all --quiet --filter "label=com.docker.compose.project=$stack") ]] || continue
+  log "$stack: not enabled, stopping it"
+  sudo docker compose --env-file "$ROOT_DIR/.env" -f "$ROOT_DIR/stacks/$stack/compose.yaml" down || failed+=" $stack"
 done
 [[ -z $failed ]] || die "failed stacks:$failed"

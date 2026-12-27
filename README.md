@@ -56,7 +56,7 @@ To reach the desktop of Raspberry Pi OS, set `ENABLE_VNC=true` in `.env` and run
 
 ## Stacks
 
-`ENABLED_STACKS` in `.env` lists the stacks to deploy. Your local `.env` always replaces the one on the server.
+`ENABLED_STACKS` in `.env` lists the stacks to run. On each deploy, the stacks in the list are started and the others are stopped, keeping their data. Your local `.env` always replaces the one on the server.
 
 When `dns` is enabled, the server itself also uses Pi-hole, with `9.9.9.9` as a fallback if Pi-hole does not answer. This needs NetworkManager, the default on Raspberry Pi OS.
 
