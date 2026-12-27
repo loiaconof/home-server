@@ -45,7 +45,7 @@ Then edit `.env` with your own values. Git ignores it: never commit passwords, a
 ```bash
 scripts/local/connect.sh          # open a shell on the server
 scripts/local/connect.sh uptime   # run a single command
-scripts/local/bootstrap.sh        # set up SSH access, Docker and the repository on the server
+scripts/local/bootstrap.sh        # set up SSH access, Docker, the repository and the USB media disk
 scripts/local/deploy.sh           # copy .env and start the latest stacks release
 scripts/local/deploy.sh my-branch # deploy a pushed branch, tag or commit instead
 ```
