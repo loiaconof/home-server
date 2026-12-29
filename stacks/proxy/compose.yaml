@@ -1,5 +1,5 @@
 # Caddy is the single entry point for the web interfaces. It reaches the other
-# stacks through the shared "proxy" network, created by stacks.sh.
+# stacks through the shared "proxy" and "torrent" networks, created by stacks.sh.
 name: proxy
 
 services:
@@ -19,6 +19,7 @@ services:
       - ${DATA_DIR:?set DATA_DIR in .env}/proxy:/data
     networks:
       - proxy
+      - torrent
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:2019/config/"]
       interval: 30s
@@ -29,4 +30,7 @@ services:
 
 networks:
   proxy:
+    external: true
+  # Keeps qBittorrent away from the other stacks.
+  torrent:
     external: true

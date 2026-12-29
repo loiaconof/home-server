@@ -1,0 +1,77 @@
+# qBittorrent downloads to the media disk, only through a VPN.
+name: torrent
+
+services:
+  # Connects to the VPN. Its firewall drops everything that would leave outside
+  # the tunnel, so nothing is sent while the VPN is down. Do not publish ports
+  # or set FIREWALL_OUTBOUND_SUBNETS here: both weaken it.
+  gluetun:
+    container_name: gluetun
+    image: qmcgaw/gluetun:v3.41.4
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    environment:
+      TZ: ${TZ:?set TZ in .env}
+      VPN_SERVICE_PROVIDER: ${VPN_PROVIDER:-nordvpn}
+      VPN_TYPE: wireguard
+      WIREGUARD_ADDRESSES: ${VPN_ADDRESSES:-}
+      SERVER_COUNTRIES: ${VPN_COUNTRIES:-Switzerland}
+    secrets:
+      - wireguard_private_key
+    volumes:
+      - ./gluetun/post-rules.txt:/iptables/post-rules.txt:ro
+    networks:
+      - torrent
+    restart: unless-stopped
+
+  qbittorrent:
+    container_name: qbittorrent
+    image: qbittorrentofficial/qbittorrent-nox:5.3.2-1
+    # No network of its own: the VPN container is its only way out.
+    network_mode: service:gluetun
+    depends_on:
+      gluetun:
+        condition: service_healthy
+        restart: true
+    # Applies the settings that must not change, then starts qBittorrent.
+    entrypoint: ["/sbin/tini", "-g", "--", "python3", "/init/configure.py", "/entrypoint.sh"]
+    environment:
+      TZ: ${TZ:?set TZ in .env}
+      QBT_LEGAL_NOTICE: confirm
+    secrets:
+      - qbittorrent_password
+    volumes:
+      - ./qbittorrent:/init:ro
+      - ${DATA_DIR:?set DATA_DIR in .env}/torrent:/config
+      # A single mount, so that finished files are moved without copying them.
+      # If the disk is not mounted, refuse to start.
+      - type: bind
+        source: ${MEDIA_DISK:-/mnt/media}/library
+        target: /downloads
+        bind:
+          create_host_path: false
+    security_opt:
+      - no-new-privileges:true
+    # Low priority, so downloads do not slow down DNS (default 1024).
+    cpu_shares: 256
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    stop_grace_period: 1m
+    restart: unless-stopped
+
+networks:
+  # Shared with the proxy only, away from the other stacks.
+  torrent:
+    external: true
+
+secrets:
+  wireguard_private_key:
+    environment: VPN_PRIVATE_KEY
+  qbittorrent_password:
+    environment: TORRENT_PASSWORD

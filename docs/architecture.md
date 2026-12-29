@@ -36,6 +36,8 @@ If it has a web interface, do not publish its port. Serve it through the `proxy`
 2. Add its path to `stacks/proxy/caddy/Caddyfile` and a link to `stacks/proxy/caddy/www/index.html`.
 3. If needed, tell the service which path it is served under.
 
+The `torrent` stack is the exception: it shares a separate `torrent` network with the proxy only, so that qBittorrent cannot reach the other stacks. Its subnet is fixed because the firewall rules refer to it.
+
 ## Scripts
 
 - `scripts/local/` runs on your computer. It only connects over SSH and calls the server scripts.

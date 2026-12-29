@@ -27,6 +27,12 @@
 		reverse_proxy portainer:9000
 	}
 
+	redir /torrent /torrent/
+	handle_path /torrent/* {
+		# qBittorrent shares the network of the VPN container.
+		reverse_proxy gluetun:8080
+	}
+
 	# Not proxied, see stacks/jellyfin/compose.yaml.
 	redir /jellyfin* http://{$SERVER_HOST}:8096/
 

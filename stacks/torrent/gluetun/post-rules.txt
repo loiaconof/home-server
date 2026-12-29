@@ -1,0 +1,3 @@
+# Gluetun allows connections to its local Docker network. Only answers to the
+# proxy are needed: block new ones, so qBittorrent cannot reach the server.
+iptables -I OUTPUT -o eth0 -d 172.30.54.0/29 -m conntrack --ctstate NEW -j DROP
