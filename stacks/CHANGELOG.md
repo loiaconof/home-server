@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/loiaconof/home-server/compare/stacks-v0.5.0...stacks-v0.5.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* give the VPN more time to connect ([#21](https://github.com/loiaconof/home-server/issues/21)) ([0d9ffdf](https://github.com/loiaconof/home-server/commit/0d9ffdff30fd3dcec861354354e94b5a998773d4))
+
 ## [0.5.0](https://github.com/loiaconof/home-server/compare/stacks-v0.4.0...stacks-v0.5.0) (2026-12-30)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.1](https://github.com/loiaconof/home-server/compare/v0.9.0...v0.9.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* give the VPN more time to connect ([#21](https://github.com/loiaconof/home-server/issues/21)) ([0d9ffdf](https://github.com/loiaconof/home-server/commit/0d9ffdff30fd3dcec861354354e94b5a998773d4))
+
 ## [0.9.0](https://github.com/loiaconof/home-server/compare/v0.8.0...v0.9.0) (2026-12-30)
 
 
