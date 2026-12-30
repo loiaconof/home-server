@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/loiaconof/home-server/compare/stacks-v0.4.0...stacks-v0.5.0) (2026-12-30)
+
+
+### Features
+
+* add torrent stack behind a VPN ([#19](https://github.com/loiaconof/home-server/issues/19)) ([da96a06](https://github.com/loiaconof/home-server/commit/da96a063e61b2c916ce1ce84b1ac9d8eb918bec8))
+
 ## [0.4.0](https://github.com/loiaconof/home-server/compare/stacks-v0.3.0...stacks-v0.4.0) (2026-12-27)
 
 
