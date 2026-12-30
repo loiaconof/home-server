@@ -24,6 +24,9 @@ services:
       - ./gluetun/post-rules.txt:/iptables/post-rules.txt:ro
     networks:
       - torrent
+    healthcheck:
+      # The test comes from the image. Connecting can be slow on small boards.
+      start_period: 120s
     restart: unless-stopped
 
   qbittorrent:
