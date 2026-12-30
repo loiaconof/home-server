@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0](https://github.com/loiaconof/home-server/compare/v0.9.2...v1.0.0) (2026-12-30)
+
+
+### Features
+
+* first stable version ([#26](https://github.com/loiaconof/home-server/issues/26)) ([f2f8237](https://github.com/loiaconof/home-server/commit/f2f8237356c0baddc1706de90dba18f78fe7a08b))
+
 ## [0.9.2](https://github.com/loiaconof/home-server/compare/v0.9.1...v0.9.2) (2026-12-30)
 
 
