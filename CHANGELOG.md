@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.2](https://github.com/loiaconof/home-server/compare/v0.9.1...v0.9.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* update the VPN server list before connecting ([#23](https://github.com/loiaconof/home-server/issues/23)) ([2b0c757](https://github.com/loiaconof/home-server/commit/2b0c75792c11abad3474d477552524d5be504d68))
+
 ## [0.9.1](https://github.com/loiaconof/home-server/compare/v0.9.0...v0.9.1) (2026-12-30)
 
 
