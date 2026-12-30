@@ -3,7 +3,7 @@
 A self-hosted home server managed with Docker Compose and Bash over SSH.
 Built for Raspberry Pi 4/5 first, and meant to work on Debian-based Linux in general.
 
-> **Status:** early development. The repository layout is in place; the server can be prepared and the stacks deployed over SSH. Backups and rollback are not available yet.
+> **Status:** stable for everyday use on a Raspberry Pi 4 with Raspberry Pi OS. Other Debian-based systems are not tested. Backups and rollback are not available yet: keep your own copy of `DATA_DIR`.
 
 ## Features
 
