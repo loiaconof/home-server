@@ -2,12 +2,30 @@
 name: torrent
 
 services:
+  # Runs once per deploy. The list of VPN servers included in Gluetun can be
+  # years old, and many of them no longer exist. If it cannot be downloaded, the
+  # previous list is used.
+  vpn-servers:
+    container_name: vpn-servers
+    image: qmcgaw/gluetun:v3.41.4
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - /gluetun-entrypoint update -enduser -providers "$$VPN_PROVIDER" || echo "Update failed, keeping the previous list"
+    environment:
+      VPN_PROVIDER: ${VPN_PROVIDER:-nordvpn}
+    volumes:
+      - ${DATA_DIR:?set DATA_DIR in .env}/torrent/gluetun:/gluetun
+    restart: "no"
+
   # Connects to the VPN. Its firewall drops everything that would leave outside
   # the tunnel, so nothing is sent while the VPN is down. Do not publish ports
   # or set FIREWALL_OUTBOUND_SUBNETS here: both weaken it.
   gluetun:
     container_name: gluetun
     image: qmcgaw/gluetun:v3.41.4
+    depends_on:
+      vpn-servers:
+        condition: service_completed_successfully
     cap_add:
       - NET_ADMIN
     devices:
@@ -21,6 +39,7 @@ services:
     secrets:
       - wireguard_private_key
     volumes:
+      - ${DATA_DIR:?set DATA_DIR in .env}/torrent/gluetun:/gluetun
       - ./gluetun/post-rules.txt:/iptables/post-rules.txt:ro
     networks:
       - torrent
@@ -47,7 +66,7 @@ services:
       - qbittorrent_password
     volumes:
       - ./qbittorrent:/init:ro
-      - ${DATA_DIR:?set DATA_DIR in .env}/torrent:/config
+      - ${DATA_DIR:?set DATA_DIR in .env}/torrent/qbittorrent:/config
       # A single mount, so that finished files are moved without copying them.
       # If the disk is not mounted, refuse to start.
       - type: bind
