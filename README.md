@@ -14,6 +14,7 @@ Built for Raspberry Pi 4/5 first, and meant to work on Debian-based Linux in gen
 - [ ] Use Pi-hole for the whole network: check whether the router can change the DNS server it hands out over DHCP, otherwise move DHCP to Pi-hole
 - [x] Portainer for container status and logs
 - [x] Jellyfin for films and series
+- [x] qBittorrent, only through a VPN
 - [x] Caddy as a reverse proxy, with HTTPS on a single hostname
 - [ ] Back up before an update and roll back if it fails
 - [ ] Optional update timer, disabled by default
@@ -72,9 +73,10 @@ To check or stop them, run on the server:
 | `dns` | [Pi-hole](https://pi-hole.net), [Unbound](https://nlnetlabs.nl/projects/unbound/about/) | `https://<host>/pihole` |
 | `portainer` | [Portainer](https://www.portainer.io) | `https://<host>/portainer`, user `admin` |
 | `jellyfin` | [Jellyfin](https://jellyfin.org), needs a [media disk](docs/media-disk.md) | `http://<host>:8096` |
+| `torrent` | [qBittorrent](https://www.qbittorrent.org) through a VPN with [Gluetun](https://github.com/qdm12/gluetun), see [the guide](docs/torrent.md) | `https://<host>/torrent`, user `admin` |
 | `proxy` | [Caddy](https://caddyserver.com) | `https://<host>`, links to the others |
 
-`<host>` is `SERVER_HOST` from `.env`. Pi-hole and Portainer are only reachable through the `proxy` stack, so keep it enabled. Jellyfin has its own port, without HTTPS, because TV apps do not accept a self-signed certificate.
+`<host>` is `SERVER_HOST` from `.env`. Pi-hole, Portainer and qBittorrent are only reachable through the `proxy` stack, so keep it enabled. Jellyfin has its own port, without HTTPS, because TV apps do not accept a self-signed certificate.
 
 Browsers show a warning because Caddy signs its own certificate. To remove it, install `https://<host>/ca.crt` as a trusted authority on your device. Only do this on devices you control: whoever gets the authority's key from the server could impersonate any website to them.
 

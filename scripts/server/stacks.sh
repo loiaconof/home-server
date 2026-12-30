@@ -32,10 +32,17 @@ else
   fi
 fi
 
-# Shared by the reverse proxy and the stacks it serves.
-if [[ $action == up ]] && ! sudo docker network inspect proxy >/dev/null 2>&1; then
-  log "Creating the proxy network"
-  sudo docker network create proxy >/dev/null
+create_network() {
+  ! sudo docker network inspect "$1" >/dev/null 2>&1 || return 0
+  log "Creating the $1 network"
+  sudo docker network create "$@" >/dev/null
+}
+
+# Shared by the reverse proxy and the stacks it serves. The torrent stack has
+# its own, with a fixed subnet that its firewall rules refer to.
+if [[ $action == up ]]; then
+  create_network proxy
+  create_network torrent --subnet 172.30.54.0/29
 fi
 
 # A broken stack must not stop the others from running.

@@ -23,6 +23,13 @@
       "allowedVersions": "<1000"
     },
     {
+      "description": "The number after the dash is the image build, not a variant",
+      "matchPackageNames": [
+        "qbittorrentofficial/qbittorrent-nox"
+      ],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-(?<build>\\d+)$"
+    },
+    {
       "description": "CI-only updates must not trigger a release",
       "matchFileNames": [
         ".github/**"
